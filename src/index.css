@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-100 hover:bg-secondary-200 text-secondary-900 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply block w-full px-3 py-2 border border-secondary-300 rounded-lg shadow-sm placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-secondary-200 p-4 sm:p-6;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Responsive Grid Utilities */
+  .responsive-grid-1-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6;
+  }
+
+  .responsive-grid-1-2-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6;
+  }
+
+  .responsive-grid-2-4 {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4;
+  }
+
+  .responsive-grid-auto {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6;
+  }
+
+  /* Touch-friendly buttons */
+  .touch-button {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  /* Mobile-optimized spacing */
+  .mobile-spacing {
+    @apply space-y-4 md:space-y-6;
+  }
+
+  .mobile-padding {
+    @apply p-4 md:p-6;
+  }
+
+  /* Responsive text sizes */
+  .responsive-heading {
+    @apply text-lg sm:text-xl md:text-2xl font-semibold;
+  }
+
+  .responsive-subheading {
+    @apply text-base sm:text-lg md:text-xl font-medium;
+  }
+
+  /* Photo gallery responsive styles */
+  .photo-gallery-mobile {
+    @apply grid grid-cols-1 gap-2;
+  }
+
+  .photo-gallery-desktop {
+    @apply grid grid-cols-4 gap-2;
+  }
+
+  /* Swipe gesture support */
+  .swipeable {
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Mobile-first card layouts */
+  .mobile-card {
+    @apply bg-white rounded-lg border border-secondary-200 p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  /* Responsive flex layouts */
+  .responsive-flex-col {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4;
+  }
+
+  .responsive-flex-wrap {
+    @apply flex flex-wrap gap-2 sm:gap-3;
+  }
+
+  /* Scrollbar utilities */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Touch interaction improvements */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Smooth scrolling for mobile */
+  .smooth-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  /* Focus improvements for accessibility */
+  .focus-visible {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  /* Visual indicator utilities */
+  .selection-indicator {
+    @apply absolute z-10 bg-primary-600 text-white rounded-full font-bold flex items-center space-x-1 shadow-lg;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center rounded-full border font-medium;
+  }
+
+  .status-selected {
+    @apply bg-green-100 text-green-800 border-green-200;
+  }
+
+  .status-pending {
+    @apply bg-yellow-100 text-yellow-800 border-yellow-200;
+  }
+
+  .status-cancelled {
+    @apply bg-red-100 text-red-800 border-red-200;
+  }
+
+  .status-available {
+    @apply bg-blue-100 text-blue-800 border-blue-200;
+  }
+
+  /* Enhanced selection states */
+  .card-selected {
+    @apply border-primary-400 bg-gradient-to-br from-primary-50 to-primary-100 shadow-lg shadow-primary-200 ring-2 ring-primary-200;
+  }
+
+  .card-available {
+    @apply border-secondary-200 hover:border-secondary-300 bg-white hover:shadow-md;
+  }
+
+  /* Cost display utilities */
+  .cost-highlight {
+    @apply bg-primary-50 border border-primary-100 rounded-lg p-3;
+  }
+
+  .cost-total {
+    @apply text-lg font-bold text-primary-700;
+  }
+
+  .cost-breakdown {
+    @apply text-sm text-primary-600 font-medium;
+  }
+
+  /* Weather indicator styles */
+  .weather-card {
+    @apply bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-lg;
+  }
+
+  .weather-icon {
+    @apply flex items-center justify-center;
+  }
+
+  /* Call-to-action button enhancements */
+  .cta-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white shadow-lg shadow-primary-200 hover:shadow-primary-300 transform hover:scale-105 transition-all duration-200;
+  }
+
+  .cta-success {
+    @apply bg-green-600 hover:bg-green-700 text-white shadow-lg shadow-green-200 hover:shadow-green-300 transform hover:scale-105 transition-all duration-200;
+  }
+
+  .cta-secondary {
+    @apply bg-secondary-100 hover:bg-secondary-200 text-secondary-700 shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-200;
+  }
+
+  /* Rating display utilities */
+  .rating-display {
+    @apply flex items-center space-x-1;
+  }
+
+  .rating-star-filled {
+    @apply text-yellow-400;
+  }
+
+  .rating-star-empty {
+    @apply text-secondary-300;
+  }
+
+  /* Enhanced hover states */
+  .hover-lift {
+    @apply transition-transform duration-200 hover:transform hover:scale-105;
+  }
+
+  .hover-glow {
+    @apply transition-shadow duration-200 hover:shadow-lg;
+  }
+
+  /* Loading state indicators */
+  .loading-skeleton {
+    @apply animate-pulse bg-secondary-200 rounded;
+  }
+
+  .loading-spinner {
+    @apply animate-spin;
+  }
+
+  /* Accessibility enhancements */
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .card-selected {
+      @apply border-2 border-primary-600;
+    }
+    
+    .selection-indicator {
+      @apply border-2 border-white;
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .hover-lift,
+    .cta-primary,
+    .cta-success,
+    .cta-secondary {
+      @apply transform-none;
+    }
+    
+    .loading-spinner {
+      @apply animate-none;
+    }
+  }
+}
